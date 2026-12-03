@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
-type ChapterTab = 'intro' | 'ch1' | 'ch2' | 'ch3' | 'later';
+type ChapterTab = 'ch0' | 'ch1' | 'ch2' | 'ch3' | 'later';
 
 export function GuidesPage() {
-  const [activeTab, setActiveTab] = useState<ChapterTab>('intro');
+  const [activeTab, setActiveTab] = useState<ChapterTab>('ch0');
 
   return (
     <div>
@@ -16,7 +16,7 @@ export function GuidesPage() {
       </p>
 
       <div>
-        <button type="button" onClick={() => setActiveTab('intro')}>
+        <button type="button" onClick={() => setActiveTab('ch0')}>
           Введение
         </button>
         <button type="button" onClick={() => setActiveTab('ch1')}>
@@ -33,7 +33,7 @@ export function GuidesPage() {
         </button>
       </div>
 
-      {activeTab === 'intro' && (
+      {activeTab === 'ch0' && (
         <section>
           <h2>Введение</h2>
           <ul>
