@@ -1,28 +1,30 @@
-// Импортируем компоненты маршрутизации из библиотеки react-router-dom
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-
-// Импортируем наши созданные страницы и общий каркас Layout (именованный импорт в { })
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Layout } from './components/Layout';
-import { AboutPage } from './pages/AboutPage';
+import { GuidesPage } from './pages/GuidesPage';
+import { WorkshopPage } from './pages/WorkshopPage';
 import { TasksPage } from './pages/TasksPage';
-import { AnalyticsPage } from './pages/AnalyticsPage';
 
 export function App() {
   return (
-    // BrowserRouter — главный провайдер, который следит за адресной строкой браузера
+    // Следит за URL в адресной строке браузера
     <BrowserRouter>
-      {/* Оборачиваем все маршруты в Layout, чтобы шапка и меню были на каждой странице */}
+      {/* Общий каркас: шапка и меню навигации на всех страницах */}
       <Layout>
-        {/* Routes — контейнер, который выбирает ОДИН подходящий маршрут под текущий URL */}
+        {/* Выбирает первый подходящий маршрут под текущий путь */}
         <Routes>
-          <Route path="/" element={<AboutPage />} />
+          <Route path="/guides" element={<GuidesPage />} />
+          <Route path="/workshop" element={<WorkshopPage />} />
           <Route path="/tasks" element={<TasksPage />} />
-          <Route path="/analytics" element={<AnalyticsPage />} />
+
+          {/* Редирект с корня "/" на "/workshop" (или "/guides", как удобнее) */}
+          <Route path="/" element={<Navigate to="/workshop" replace />} />
+
+          {/* Запасной маршрут, если вбили несуществующий адрес */}
+          <Route path="*" element={<Navigate to="/workshop" replace />} />
         </Routes>
       </Layout>
     </BrowserRouter>
   );
 }
 
-// Экспорт по умолчанию (default) — нужен для главного файла main.tsx
 export default App;
