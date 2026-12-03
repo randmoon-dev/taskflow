@@ -16,11 +16,11 @@ export function App() {
           <Route path="/workshop" element={<WorkshopPage />} />
           <Route path="/tasks" element={<TasksPage />} />
 
-          {/* Редирект с корня "/" на "/workshop" (или "/guides", как удобнее) */}
-          <Route path="/" element={<Navigate to="/workshop" replace />} />
+          {/* Редирект с корня "/" на "/guides" */}
+          <Route path="/" element={<Navigate to="/guides" replace />} />
 
           {/* Запасной маршрут, если вбили несуществующий адрес */}
-          <Route path="*" element={<Navigate to="/workshop" replace />} />
+          <Route path="*" element={<Navigate to="/guides" replace />} />
         </Routes>
       </Layout>
     </BrowserRouter>
